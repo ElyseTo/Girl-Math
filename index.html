@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Money Calculators</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f385af;
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            max-width: 650px;
+            margin: auto;
+            margin-bottom: 40px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+
+        .intro {
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<!-- SECTION 1 -->
+<div class="container">
+    <h2>💳 Women Money Spender Calculator</h2>
+
+    <p class="intro">
+        Hello, welcome to the women money spender calculator! 
+        A website designed to prepare you so you don't freak out when the bill comes in.
+    </p>
+
+    <label>Is she using your credit card?</label>
+    <select id="creditCard">
+        <option value="">Select</option>
+        <option value="yes">Yes</option>
+        <option value="no">No</option>
+    </select>
+
+    <div id="spendingSection" style="display:none;">
+        <label>Is there a limit?</label>
+        <select id="limit">
+            <option value="">Select</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+        </select>
+
+        <div id="limitAmountSection" style="display:none;">
+            <label>How much is the limit?</label>
+            <input type="number" id="limitAmount">
+        </div>
+
+        <div id="historySection" style="display:none;">
+            <label>History of overspending?</label>
+            <select id="history">
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+            </select>
+        </div>
+
+        <label>How many hours at the mall?</label>
+        <input type="number" id="hours">
+
+        <button onclick="calculateSpending()">Calculate</button>
+    </div>
+
+    <div class="result" id="spendingResult"></div>
+</div>
+
+<!-- SECTION 2 -->
+<div class="container">
+    <h2>💅 Girl Math Calculator</h2>
+
+    <p class="intro">
+        Now let's aply some girl math to see what's going on inside her head.
+    </p>
+
+    <label>How much is the item? ($)</label>
+    <input type="number" id="price">
+
+    <div id="discountSection" style="display:none;">
+        <label>Is there a discount?</label>
+        <select id="discount">
+            <option value="">Select</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+        </select>
+
+        <div id="discountAmountSection" style="display:none;">
+            <label>How much is the discount? (%)</label>
+            <input type="number" id="discountAmount">
+        </div>
+    </div>
+
+    <button onclick="calculateGirlMath()">Calculate</button>
+
+    <div class="result" id="girlMathResult"></div>
+</div>
+
+<script>
+
+// -------- SECTION 1 LOGIC --------
+document.getElementById("creditCard").addEventListener("change", function() {
+    if (this.value === "yes") {
+        document.getElementById("spendingSection").style.display = "block";
+        document.getElementById("spendingResult").innerHTML = "";
+    } else if (this.value === "no") {
+        document.getElementById("spendingSection").style.display = "none";
+        document.getElementById("spendingResult").innerHTML = "Then don't worry about it 😉";
+    }
+});
+
+document.getElementById("limit").addEventListener("change", function() {
+    if (this.value === "yes") {
+        document.getElementById("limitAmountSection").style.display = "block";
+        document.getElementById("historySection").style.display = "none";
+    } else if (this.value === "no") {
+        document.getElementById("historySection").style.display = "block";
+        document.getElementById("limitAmountSection").style.display = "none";
+    }
+});
+
+function calculateSpending() {
+    let resultText = "";
+    let limitValue = document.getElementById("limit").value;
+
+    if (limitValue === "yes") {
+        let amount = parseInt(document.getElementById("limitAmount").value);
+        if (amount > 300) {
+            resultText += "You should probably limit spending or cancel the card.<br>";
+        }
+    }
+
+    if (limitValue === "no") {
+        let history = document.getElementById("history").value;
+        if (history === "yes") {
+            resultText += "You should probably limit spending or cancel the card.<br>";
+        }
+    }
+
+    let hours = parseInt(document.getElementById("hours").value);
+    let base = hours * 35;
+    let withFriends = base * 1.56;
+
+    resultText += "She could spend around: $" + base.toFixed(2) + "<br>";
+    resultText += "If she's with friends, expect around: $" + withFriends.toFixed(2);
+
+    document.getElementById("spendingResult").innerHTML = resultText;
+}
+
+
+// -------- SECTION 2 LOGIC --------
+document.getElementById("price").addEventListener("input", function() {
+    let price = parseInt(this.value);
+    if (price > 5) {
+        document.getElementById("discountSection").style.display = "block";
+    } else {
+        document.getElementById("discountSection").style.display = "none";
+    }
+});
+
+document.getElementById("discount").addEventListener("change", function() {
+    if (this.value === "yes") {
+        document.getElementById("discountAmountSection").style.display = "block";
+    } else {
+        document.getElementById("discountAmountSection").style.display = "none";
+    }
+});
+
+function calculateGirlMath() {
+    let price = parseInt(document.getElementById("price").value);
+    let resultText = "";
+
+    if (price <= 5) {
+        resultText = "It is basically free!";
+    } else {
+        let discount = document.getElementById("discount").value;
+
+        if (discount === "yes") {
+            let discountAmount = parseInt(document.getElementById("discountAmount").value);
+
+            if (discountAmount > 1 && discountAmount < 101) {
+                let savings = price * (discountAmount / 100);
+
+                resultText += "She made $" + savings.toFixed(2) + "<br><br>";
+                resultText += "If you're wondering how she made money, think of it like this.<br>";
+                resultText += "She budgeted to $0.<br>";
+                resultText += "The discount puts her above $0 in her budget.<br>";
+                resultText += "This is why you actually make money!";
+            } else {
+                resultText = "Enter a valid discount between 1 and 100.";
+            }
+        } else {
+            resultText = "No discount? No girl math profit today 😅";
+        }
+    }
+
+    document.getElementById("girlMathResult").innerHTML = resultText;
+}
+
+</script>
+
+</body>
+</html>
+
